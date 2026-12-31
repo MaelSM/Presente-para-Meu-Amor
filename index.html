@@ -33,7 +33,7 @@ canvas{position:relative;z-index:1;display:block;width:100%;height:100%}
 </style>
 </head>
 <body>
-<audio loop autoplay>
+<audio id="musica" loop autoplay>
     <source src="Por Você.mp3" type="audio/mpeg">
 </audio>
 <section class="tela " style="--f:#170b24"><div class="txt"><h1><span id="nome"></span>,</h1><p>eu quero que saiba...</p></div><small>role para baixo ↓</small></section>
@@ -98,6 +98,12 @@ const linha = (pts,cor,esp) => {
   g.strokeStyle=cor; g.lineWidth=esp; g.stroke();
 };
 
+window.addEventListener("click", function iniciarMusica() {
+    const musica = document.getElementById("musica");
+    musica.play();
+    window.removeEventListener("click", iniciarMusica);
+});
+    
 let inicio = null; // momento em que o lírio começou a abrir
 function quadro(ms){
   requestAnimationFrame(quadro);
